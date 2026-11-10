@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource/platypi/latin-500';
+@import '@fontsource/platypi/latin-600';
+@import '@fontsource/platypi/latin-500-italic';
+@import '@fontsource/platypi/latin-600-italic';
+@import '@fontsource/wix-madefor-text/latin-400';
+@import '@fontsource/wix-madefor-text/latin-600';
+@import '@fontsource/wix-madefor-text/latin-700';
+
+/* Tokens da direção A — Mapa do Ano (07 Design System v0.2, 2026-11-09). */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 90rem;
+
+  --color-*: initial;
+  /* Petróleo aberto: fundo chapado com malha branca a 28%. */
+  --color-bg: #007c89;
+  --color-bg-deep: #006a7b;
+  /* Tinta: seção de compra. Só sobre damasco e branco (sobre petróleo dá 2,51:1, proibido). */
+  --color-bg-ink: #003a44;
+  --color-surface: #ffffff;
+  /* Névoa: "What's inside", checkout. */
+  --color-surface-soft: #e5f1f2;
+  /* Damasco: dias preenchidos, preço e botão. Sobre petróleo só bloco e ícone (3,02:1). */
+  --color-primary: #ffbc8c;
+  --color-primary-hover: #ffa672;
+  --color-primary-pressed: #ff9459;
+  --color-ink: #003a44;
+  --color-on-primary: #003a44;
+  --color-text-soft: #3e5e66;
+  --color-on-bg: #ffffff;
+  --color-focus: #ffffff;
+  --color-error: #b42318;
+  --color-error-surface: #fde8e6;
+  --color-success: #0e6e4a;
+  --color-success-surface: #e3f3ec;
+  --color-disabled: #c7d9db;
+  --color-disabled-text: #52707a;
+  /* Malha: branco 28% no petróleo, tinta 22% no claro. Só desenho, nunca texto. */
+  --color-line-on-bg: rgb(255 255 255 / 0.28);
+  --color-line: rgb(0 58 68 / 0.22);
+  --color-transparent: transparent;
+
+  --font-display: 'Platypi', Georgia, serif;
+  --font-sans: 'Wix Madefor Text', system-ui, sans-serif;
+
+  /* Escalam do frame 390 até o 1440 (valores do 07). Corpo nunca abaixo de 18 px; dias a partir de 15 px. */
+  --text-hero: clamp(3.5rem, 2rem + 6.2vw, 8.25rem);
+  --text-hero--line-height: 0.95;
+  --text-h2: clamp(2.25rem, 1.6rem + 2.7vw, 4rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-h3--line-height: 1.15;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 1.2;
+  --text-month: 1.375rem;
+  --text-month--line-height: 1.2;
+  --text-month-big: clamp(4rem, 3rem + 4vw, 6rem);
+  --text-month-big--line-height: 1;
+  --text-body-l: 1.25rem;
+  --text-body-l--line-height: 1.5;
+  --text-body-m: 1.125rem;
+  --text-body-m--line-height: 1.5;
+  --text-day: 0.9375rem;
+  --text-day--line-height: 1.3;
+  --text-day-l: 1.125rem;
+  --text-day-l--line-height: 1.3;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.2;
+  --text-nav: 1.125rem;
+  --text-nav--line-height: 1.2;
+  --text-button: 1.1875rem;
+  --text-button--line-height: 1.2;
+  --text-price-l: clamp(3.75rem, 3rem + 3vw, 5.5rem);
+  --text-price-l--line-height: 1;
+  --text-price-s: 2.25rem;
+  --text-price-s--line-height: 1;
+  --text-logo: 1.625rem;
+  --text-logo--line-height: 1;
+
+  --radius-*: initial;
+  --radius-none: 0;
+
+  --motion-duration-fast: 120ms;
+  --motion-duration-cut: 240ms;
+  --motion-duration-line: 400ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-body-m text-on-bg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-ink);
+  }
+  /* 07: anel de 3 px branco por fora no petróleo; tinta no claro (.on-light). Deslocado 3 px. */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline-color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Platypi SemiBold: títulos em caixa alta e baixa (sem caixa alta forçada). */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Signature/Month (07): Platypi Medium Italic. Os meses são o sistema de navegação visual. */
+@utility month {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Label/Caps (07): Wix Madefor Text Bold 14, caixa alta. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
+
+/* Malha do mês (07, Month cell): 7 dias × 5 semanas em traço branco 28%. Só desenho. */
+@utility day-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line-on-bg) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line-on-bg) 1px, transparent 1px);
+  background-size:
+    calc(100% / 7) 100%,
+    100% 20%;
+}
