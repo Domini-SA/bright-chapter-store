@@ -1,4 +1,5 @@
-import { MONTHS_SHORT, theYear, type YearBar } from '@/shared/content';
+import walkImg from '@/assets/photos/forest-walk.jpg';
+import { MONTHS_SHORT, photos, theYear, type YearBar } from '@/shared/content';
 import type { CSSProperties } from 'react';
 
 import { cn, container, DayEntry, Eyebrow, GridLine, Reveal } from '@/shared/design-system';
@@ -48,9 +49,22 @@ export function TheYear() {
             {theYear.title}
           </Reveal>
         </div>
-        <Reveal as="p" i={2} className="max-w-[24rem] text-body-m lg:pt-6">
-          {theYear.body}
-        </Reveal>
+        <div className="max-w-[24rem] lg:pt-6">
+          <Reveal as="p" i={2} className="text-body-m">
+            {theYear.body}
+          </Reveal>
+          <Reveal i={3} className="mt-6">
+            <img
+              src={walkImg}
+              alt={photos.walk}
+              width={1024}
+              height={683}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover object-[62%_50%]"
+            />
+          </Reveal>
+        </div>
       </div>
 
       {/* Desktop: linha do tempo */}

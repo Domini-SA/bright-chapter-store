@@ -1,7 +1,10 @@
 import { motion, useReducedMotion } from 'motion/react';
 
 import { monthCells } from '@/shared/calendar';
-import { buy, ctaLabel, DISCLAIMER, faq, PRICE, sample } from '@/shared/content';
+import glassesImg from '@/assets/photos/glasses-book.jpg';
+import notebookImg from '@/assets/photos/grid-notebook.jpg';
+import tabletImg from '@/assets/photos/tablet-stylus.jpg';
+import { buy, ctaLabel, DISCLAIMER, faq, photos, PRICE, sample } from '@/shared/content';
 import {
   ButtonLink,
   cn,
@@ -73,6 +76,17 @@ export function Sample() {
             </ButtonLink>
             <p className="mt-3 text-day">{sample.meta}</p>
           </Reveal>
+          <Reveal i={4} className="mt-10 max-w-[28rem]">
+            <img
+              src={notebookImg}
+              alt={photos.notebook}
+              width={1024}
+              height={654}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[3/2] w-full object-cover"
+            />
+          </Reveal>
         </div>
       </div>
     </section>
@@ -94,7 +108,7 @@ export function Buy() {
         <Reveal as="h2" i={1} id="buy-title" className="mt-4 display text-h2">
           {buy.title}
         </Reveal>
-        <div className="mt-12 grid gap-8 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-12">
+        <div className="mt-12 grid gap-8 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-12 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_minmax(0,24rem)]">
           <Reveal>
             <PriceTag label={buy.tagLabel} price={PRICE} note={buy.tagNote} />
           </Reveal>
@@ -104,6 +118,17 @@ export function Buy() {
               {ctaLabel}
             </ButtonLink>
             <p className="mt-4 text-day-l">{buy.note}</p>
+          </Reveal>
+          <Reveal i={2} className="md:col-span-2 lg:col-span-1">
+            <img
+              src={tabletImg}
+              alt={photos.tablet}
+              width={1024}
+              height={681}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[3/2] w-full object-cover object-[60%_40%] md:max-lg:aspect-[21/9] lg:aspect-[4/3]"
+            />
           </Reveal>
         </div>
       </div>
@@ -161,6 +186,17 @@ export function Faq() {
           </Reveal>
           <Reveal as="p" i={2} className="mt-4 max-w-[18rem] text-body-m text-text-soft">
             {faq.note}
+          </Reveal>
+          <Reveal i={3} className="mt-8 max-w-[18rem]">
+            <img
+              src={glassesImg}
+              alt={photos.glasses}
+              width={1024}
+              height={683}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover object-[60%_50%]"
+            />
           </Reveal>
         </div>
         <Reveal>

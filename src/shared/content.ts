@@ -31,6 +31,15 @@ export const PHOTO = {
   alt: 'The First Free Year planner open at a month spread, next to the guide with its apricot cover.',
 };
 
+/** Fotos de ambiente (Openverse, CC0/domínio público; créditos em src/assets/photos/CREDITS.md). Nenhuma mostra o produto. */
+export const photos = {
+  walk: 'A person walking alone down a forest path on an autumn morning.',
+  coffee: 'A hand holding a cup of coffee on a wooden table by the window.',
+  notebook: 'An open grid notebook on a wooden desk, with reading glasses, a pencil and a pen.',
+  tablet: 'A hand writing on a tablet with a stylus.',
+  glasses: 'Reading glasses resting on an open book, next to a cup of tea.',
+};
+
 export const MONTHS = [
   'January',
   'February',

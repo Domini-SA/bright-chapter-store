@@ -1,4 +1,5 @@
-import { week } from '@/shared/content';
+import coffeeImg from '@/assets/photos/morning-coffee.jpg';
+import { photos, week } from '@/shared/content';
 import { cn, container, DayEntry, Eyebrow, GridLine, Reveal } from '@/shared/design-system';
 
 /*
@@ -26,6 +27,17 @@ export function Week() {
           </Reveal>
           <Reveal as="p" i={2} className="mt-5 max-w-[22rem] text-body-m">
             {week.body}
+          </Reveal>
+          <Reveal i={3} className="mt-6 max-w-[22rem]">
+            <img
+              src={coffeeImg}
+              alt={photos.coffee}
+              width={1024}
+              height={683}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover object-[45%_50%]"
+            />
           </Reveal>
           <p className="mt-auto pt-8 text-day max-lg:hidden">{week.note}</p>
         </div>
